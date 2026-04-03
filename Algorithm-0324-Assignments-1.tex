@@ -1,0 +1,71 @@
+\documentclass[conference]{IEEEtran}
+
+% Packages for graphics, multi-language support, and math
+\usepackage{graphicx}
+\usepackage{xeCJK}
+\usepackage{amsmath}
+
+% 設定中文字型 (若編譯報錯找不到字型，請改為電腦中有的字型，如 'DFKai-SB' 標楷體 或 'PMingLiU' 新細明體)
+\setCJKmainfont{微軟正黑體} 
+
+\begin{document}
+
+\title{Implementation and Time Complexity Analysis of Linked List Operations}
+
+\author{\IEEEauthorblockN{Cheng-Hsu, Tsai - 1113405013}
+\IEEEauthorblockA{\textit{Department of Computer Science and Information Engineering} \\
+\textit{National Penghu University of Science and Technology}\\
+Penghu, Taiwan}
+}
+
+\maketitle
+
+\begin{abstract}
+This paper presents the implementation of a singly linked list data structure using the Java programming language. Following a static method design pattern, the core operations—including insertion at the head, insertion at the tail, deletion by key, and searching—are fully implemented by passing the head node reference. Furthermore, a detailed theoretical analysis of the time complexity for each operation is provided to evaluate the performance and efficiency of the non-contiguous memory model.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Linked List, Data Structures, Time Complexity, Algorithms, Java
+\end{IEEEkeywords}
+
+\section{Introduction}
+A Linked List is a pointer-based dynamic data structure composed of sequential nodes. Unlike arrays, which utilize contiguous memory blocks allowing for $\mathcal{O}(1)$ random access, linked lists allocate memory dynamically. Each node stores data and a pointer to the memory address of the subsequent node. This architecture provides significant flexibility during dynamic alterations such as node insertions and deletions without shifting data, albeit requiring $\mathcal{O}(n)$ sequential access and lowering cache locality. This paper details the programmatic implementation of these operations and evaluates their theoretical execution times.
+
+\section{Implementation Details}
+The linked list was implemented in Java using a static node structure. The \texttt{Node} class contains two distinct components: the \texttt{data} variable (an integer) and the \texttt{next} pointer. 
+
+To manipulate the list, static methods were designed to accept the \texttt{head} node as an argument and return the updated \texttt{head} reference. The primary operations implemented are:
+\begin{itemize}
+    \item \textbf{Insertion:} Creating a new node and updating pointers. Inserting at the head requires simply pointing the new node to the current head, whereas inserting at the tail requires traversing the list.
+    \item \textbf{Deletion:} Bypassing a specific node by updating the \texttt{next} pointer of its predecessor.
+    \item \textbf{Search:} Sequentially accessing nodes starting from the \texttt{head} until the target key is found.
+\end{itemize}
+
+\section{Time Complexity Analysis}
+Based on the structure of a singly linked list without a dedicated tail pointer, the time complexities for the operations are analyzed as follows:
+
+\subsection{Insertion at Head}
+Inserting a node at the beginning of the list requires only reassigning the new node's \texttt{next} pointer to the current head and updating the head reference. This operation does not depend on the list size, yielding a time complexity of $\mathcal{O}(1)$.
+
+\subsection{Insertion at Tail}
+Because this implementation tracks only the \texttt{head} node, inserting at the tail requires a complete traversal of the list to locate the final node. Thus, the time complexity scales linearly with the number of nodes, resulting in $\mathcal{O}(n)$.
+
+\subsection{Deletion by Key}
+To delete a specific value, the list must be searched sequentially from the head to find the target node and its predecessor. In the worst-case scenario, the entire list is traversed. The time complexity is $\mathcal{O}(n)$.
+
+\subsection{Search}
+Similar to deletion, finding a specific element necessitates sequential traversal. The search operation has a worst-case time complexity of $\mathcal{O}(n)$.
+
+\section{Execution Results}
+The implemented operations were tested sequentially. First, nodes with values 30, 20, and 10 were inserted at the head, correctly forming the list \texttt{10 -> 20 -> 30 -> null}. Next, 40 was inserted at the tail, expanding the list. The deletion function successfully removed the value 20, bypassing it to form \texttt{10 -> 30 -> 40 -> null}. Finally, the search function correctly identified the presence of the value 30. Figure \ref{fig:output} displays the console output confirming the correct behavior of the program.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\linewidth]{screenshot.png}}
+\caption{Console output of the Linked List operations.}
+\label{fig:output}
+\end{figure}
+
+\section{Conclusion}
+The Java implementation successfully demonstrates the fundamental mechanics of a singly linked list. The time complexity analysis highlights the trade-offs of this data structure: while insertions at known positions (like the head) are highly efficient at $\mathcal{O}(1)$, operations that require traversal, such as searching or appending to the tail, are bottlenecked at $\mathcal{O}(n)$. Understanding these complexities is crucial for selecting appropriate data structures in software development.
+
+\end{document}
